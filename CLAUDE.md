@@ -57,3 +57,51 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `providedIn: 'root'` option for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## Project rules (malu-app)
+
+### Stack
+
+- Angular + Tailwind CSS v4 (`@tailwindcss/postcss`) + daisyUI.
+- Do not add other UI/CSS libraries (e.g. Angular Material, Bootstrap).
+
+### Language
+
+- Variables, functions, classes, comments and commit messages must be written in English.
+- The UI text is in Spanish.
+
+### Folder structure
+
+```
+src/app/
+  core/                                # singletons: auth, interceptors, guards, global models, layout
+    <topic>/                           # group by topic (e.g. core/auth/, core/layout/)
+  features/                            # one folder per domain/page (e.g. features/login/, features/dashboard/)
+    <feature>/
+      <feature>.ts / .html / .css      # main page component
+      <feature>-data.ts                # feature service
+      <feature>.routes.ts              # lazy-loaded routes
+      components/                      # sub-components used only in this feature (flat files)
+        <name>.ts / .html / .css
+  shared/                              # reusable UI with no business logic
+    components/
+      <name>/<name>.ts / .html / .css  # one folder per component
+    pipes/                             # e.g. format-date.ts
+    directives/                        # e.g. highlight.ts
+```
+
+- Used in one feature only → `features/<feature>/`. Reused across features and purely visual → `shared/`. Single global instance → `core/`.
+- Naming follows the `angular-developer` skill (`references/naming-conventions.md`), suffixless "Intent over Role" style.
+- No role suffixes in file or class names: `product-list.ts` → `class ProductList`.
+- Services are named by intent (`-data`, `-store`, `-api`, `-data-client`), never `*Service`: `auth-data.ts` → `AuthData`, `cart-store.ts` → `CartStore`.
+- Data models keep the `.model.ts` suffix: `user.model.ts` → `interface User`.
+
+### Git
+
+- Gitflow: `main` (production), `develop` (integration), `feature/<name>` from `develop`, `release/<version>`, `hotfix/<name>` from `main`.
+- Commit messages follow the 50/72 rule: subject max 50 chars, imperative, capitalized, no trailing period; blank line; body wrapped at 72 chars explaining what and why.
+
+### Working with Claude
+
+- Design or planning requests mean mockups or plans only. Do not touch `src/` or install dependencies unless explicitly asked.
+- Do not commit unless explicitly asked.
