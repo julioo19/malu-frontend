@@ -3,6 +3,14 @@
     "angular-cli": {
       "command": "npx",
       "args": ["-y", "@angular/cli", "mcp"]
+    },
+    
+    "daisyui Docs": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://gitmcp.io/saadeghi/daisyui"
+      ]
     }
   }
 }

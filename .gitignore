@@ -47,3 +47,6 @@ Thumbs.db
 # Local
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Design prototypes (not versioned yet)
+/.mocks/
