@@ -1,0 +1,52 @@
+<!-- Navbar: top bar that stays fixed while the page scrolls (sticky) -->
+<header class="navbar bg-chrome sticky top-0 z-20 min-h-16 border-b border-[#d9e4eb] px-4 sm:px-8">
+
+  <!-- Navbar start: menu button + breadcrumbs -->
+  <div class="navbar-start w-auto min-w-0 flex-1 gap-2">
+
+    <!-- Menu button: opens the sidebar on small screens. It toggles the
+         drawer checkbox with id="nav-drawer" that lives in layout.html. -->
+    <label for="nav-drawer" class="btn btn-ghost btn-sm btn-square drawer-button lg:hidden" aria-label="Abrir menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+    </label>
+
+    <!-- Breadcrumbs: where the user is (store > current page) -->
+    <nav class="breadcrumbs ml-0! text-custom-xs-13" aria-label="Ruta de navegación">
+      <ul>
+        <li>
+          <a routerLink="/general" class="group gap-2 no-underline! hover:no-underline!">
+            <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            <!-- Only the text is underlined on hover, not the icon -->
+            <span class="underline-offset-4 group-hover:underline">Mia Shoes</span>
+          </a>
+        </li>
+        <!-- Current page: static for now, it will come from the route later -->
+        <li aria-current="page">General</li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Navbar end: store status + notifications + account -->
+  <div class="navbar-end w-auto gap-2 sm:gap-4">
+
+    <!-- Store status: hidden on phones to save space -->
+    <p class="hidden items-center gap-2 text-custom-xs-13 text-muted sm:flex">
+      <span class="status status-success status-xs" aria-hidden="true"></span>Tienda abierta
+    </p>
+
+    <!-- Notifications: bell with a red dot (indicator) for unread alerts -->
+    <button type="button" class="btn btn-ghost btn-sm btn-circle" aria-label="Notificaciones, hay avisos nuevos">
+      <span class="indicator">
+        <span class="indicator-item status status-error status-xs" aria-hidden="true"></span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+      </span>
+    </button>
+
+    <!-- Account: pearl avatar with the user's initial -->
+    <button type="button" class="avatar avatar-placeholder" aria-label="Cuenta de Lucía">
+      <span class="w-9 rounded-full border border-white bg-linear-to-b from-white to-base-200 shadow-[0_1px_3px_rgb(30_70_110/0.3)]">
+        <span class="text-xs font-bold" aria-hidden="true">L</span>
+      </span>
+    </button>
+  </div>
+</header>
