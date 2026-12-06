@@ -49,6 +49,12 @@
   --color-danger-ink: #a3242a;
   --color-lavender-100: #dee4fb;
   --color-lavender-200: #d5e1f5;
+
+  /* Sunken look for panels set into the surface, e.g. the sidebar user card. */
+  --inset-shadow-sunken: inset 0 1px 2px rgb(9 36 56 / 0.08);
+
+  /* 13px text, between Tailwind's text-xs (12px) and text-sm (14px). */
+  --text-custom-xs-13: 0.8125rem;
 }
 
 /* Aqua materials that daisyUI does not ship. */
@@ -58,7 +64,9 @@
 }
 
 .bg-chrome {
-  background-image: linear-gradient(to bottom, #e3f2fb, #c3dcec 55%, #a6cae1);
+  background-image: linear-gradient(to bottom, #f0f9ff, #c9e3f3 50%, #90bcd6);
+  /* Bright top edge, like light hitting the metal. */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
 .btn-gel {
